@@ -1,90 +1,109 @@
-Binary Search Tree (BST) in C
+# Railway Passenger Management System
 
-📌 Project Overview
+## 1. Project Overview
+The **Railway Passenger Management System** is a simple console-based application developed using the C programming language. It is designed to manage passenger records efficiently.
 
-This project implements a Binary Search Tree (BST) using the C programming language.
+The system allows users to add, display, search, and delete passenger information through a menu-driven interface.
 
-A Binary Search Tree is a data structure in which:
+## 2. Objectives
+- To maintain passenger records.
+- To add new passenger details.
+- To search passengers using Passenger ID.
+- To display all passenger records.
+- To delete passenger records.
+- To understand the implementation of Data Structures using C.
 
-- The left child contains smaller values than the root.
-- The right child contains greater values than the root.
-- Duplicate values are not inserted.
+## 3. Technologies Used
+- **Programming Language:** C
+- **Header Files:** `stdio.h`, `string.h`
+- **Compiler:** GCC
+- **Platform:** Windows / Linux
 
-🚀 Features
+## 4. Concepts Used
+1. **Structure (`struct`):** Used to store passenger details such as ID, name, age, source, and destination.
+2. **Array:** Used to store multiple passenger records in an array of structures.
+3. **Functions:** Used to divide the program into different operations.
+4. **Loops:** Used to repeat menu operations and traverse passenger records.
+5. **Conditional Statements:** Used to check passenger IDs and menu choices.
+6. **Searching:** Used to find a passenger using their unique ID through linear search.
+7. **Deletion:** Used to remove a passenger record by shifting the remaining records.
+8. **Switch Case:** Used to execute operations based on the user's choice.
 
-1. Insert a new node into the BST.
-2. Display Inorder Traversal.
-3. Display Preorder Traversal.
-4. Display Postorder Traversal.
-5. Search for a particular value.
-6. Exit the program.
+## 5. Features
+- Add Passenger
+- Display All Passengers
+- Search Passenger by ID
+- Delete Passenger by ID
+- Menu-driven interface
+- Simple and user-friendly program
 
-🛠️ Technologies Used
-
-- Programming Language: C
-- Header Files: stdio.h, stdlib.h
-- Memory Allocation: malloc()
-- Data Structure: Binary Search Tree
-
-📂 Project Structure
-
-Binary-Search-Tree/
+## 6. Project Structure
+```text
+Railway-Passenger-Management/
 │
 ├── main.c
 └── README.md
+```
 
-▶️ How to Run
+## 7. How to Run the Project
 
-Step 1: Compile the program.
+**Step 1:** Install a C compiler such as GCC.
 
-gcc main.c -o bst
+**Step 2:** Save the source code in a file named `main.c`.
 
-Step 2: Run the program.
+**Step 3:** Open the terminal in the project folder.
+
+**Step 4:** Compile the program:
+
+```bash
+gcc main.c -o railway
+```
+
+**Step 5:** Run the program:
+
+```bash
+./railway
+```
 
 For Windows:
 
-bst.exe
+```bash
+railway.exe
+```
 
-For Linux:
+## 8. Main Menu
 
-./bst
+```text
+===== RAILWAY PASSENGER MANAGEMENT =====
 
-📖 Tree Traversal Methods
+1. Add Passenger
+2. Display Passengers
+3. Search Passenger
+4. Delete Passenger
+5. Exit
 
-Traversal| Order
-Inorder| Left → Root → Right
-Preorder| Root → Left → Right
-Postorder| Left → Right → Root
+Enter Your Choice:
+```
 
-💻 Example
+## 9. Working of the Project
 
-Input values:
+- **Add Passenger:** Takes passenger ID, name, age, source, and destination as input.
+- **Display Passengers:** Displays all stored passenger records.
+- **Search Passenger:** Searches for a passenger using their ID.
+- **Delete Passenger:** Deletes the selected passenger record and shifts the remaining records.
+- **Exit:** Terminates the program.
 
-50, 30, 70, 20, 40, 60, 80
+## 10. Limitations
+- Passenger records are stored temporarily in memory.
+- Data is lost when the program terminates.
+- Maximum 100 passenger records can be stored.
+- Passenger ID uniqueness is not checked.
 
-Output:
+## 11. Future Enhancements
+- File handling can be added to save passenger records permanently.
+- Ticket booking and cancellation features can be implemented.
+- Train details and seat availability can be added.
+- Duplicate passenger ID validation can be included.
 
-Inorder:
-
-20 30 40 50 60 70 80
-
-Preorder:
-
-50 30 20 40 70 60 80
-
-Postorder:
-
-20 40 30 60 80 70 50
-
-🎯 Learning Outcomes
-
-- Understanding Binary Search Trees.
-- Learning dynamic memory allocation.
-- Understanding pointers and structures in C.
-- Implementing recursive functions.
-- Learning tree traversal techniques.
-- Performing insertion and searching operations.
-
-👩‍💻 Author
-
-Created as a Data Structures and Algorithms (DSA) project using C programming language.
+## 12. Conclusion
+The Railway Passenger Management System is a basic C programming project that demonstrates the practical use of structures, arrays, functions, loops, searching, and deletion operations. It helps in understanding how passenger records can be managed efficiently using programming concepts.
