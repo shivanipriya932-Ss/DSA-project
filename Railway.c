@@ -1,132 +1,137 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
 
-struct Node {
-    int data;
-    struct Node *left;
-    struct Node *right;
+struct Passenger {
+    int id;
+    char name[50];
+    int age;
+    char source[30];
+    char destination[30];
 };
 
-// Create a new node
-struct Node* createNode(int value) {
-    struct Node *newNode;
-    newNode = (struct Node*)malloc(sizeof(struct Node));
+struct Passenger p[100];
+int count = 0;
 
-    newNode->data = value;
-    newNode->left = NULL;
-    newNode->right = NULL;
+void addPassenger() {
+    printf("\nEnter Passenger ID: ");
+    scanf("%d", &p[count].id);
 
-    return newNode;
+    printf("Enter Name: ");
+    scanf(" %[^\n]", p[count].name);
+
+    printf("Enter Age: ");
+    scanf("%d", &p[count].age);
+
+    printf("Enter Source: ");
+    scanf("%s", p[count].source);
+
+    printf("Enter Destination: ");
+    scanf("%s", p[count].destination);
+
+    count++;
+    printf("\nPassenger Record Added Successfully!\n");
 }
 
-// Insert a node
-struct Node* insert(struct Node *root, int value) {
-    if (root == NULL) {
-        return createNode(value);
+void displayPassengers() {
+    int i;
+
+    if (count == 0) {
+        printf("\nNo Passenger Records Found!\n");
+        return;
     }
 
-    if (value < root->data) {
-        root->left = insert(root->left, value);
-    }
-    else if (value > root->data) {
-        root->right = insert(root->right, value);
-    }
+    printf("\n--- Passenger Records ---\n");
 
-    return root;
-}
-
-// Inorder traversal: Left, Root, Right
-void inorder(struct Node *root) {
-    if (root != NULL) {
-        inorder(root->left);
-        printf("%d ", root->data);
-        inorder(root->right);
-    }
-}
-
-// Preorder traversal: Root, Left, Right
-void preorder(struct Node *root) {
-    if (root != NULL) {
-        printf("%d ", root->data);
-        preorder(root->left);
-        preorder(root->right);
+    for (i = 0; i < count; i++) {
+        printf("\nPassenger ID: %d", p[i].id);
+        printf("\nName: %s", p[i].name);
+        printf("\nAge: %d", p[i].age);
+        printf("\nSource: %s", p[i].source);
+        printf("\nDestination: %s\n", p[i].destination);
     }
 }
 
-// Postorder traversal: Left, Right, Root
-void postorder(struct Node *root) {
-    if (root != NULL) {
-        postorder(root->left);
-        postorder(root->right);
-        printf("%d ", root->data);
+void searchPassenger() {
+    int id, i;
+
+    printf("\nEnter Passenger ID to Search: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < count; i++) {
+        if (p[i].id == id) {
+            printf("\nPassenger Found!");
+            printf("\nName: %s", p[i].name);
+            printf("\nAge: %d", p[i].age);
+            printf("\nSource: %s", p[i].source);
+            printf("\nDestination: %s\n", p[i].destination);
+            return;
+        }
     }
+
+    printf("\nPassenger Not Found!\n");
 }
 
-// Search for a value
-void search(struct Node *root, int key) {
-    if (root == NULL) {
-        printf("Value not found\n");
+void deletePassenger() {
+    int id, i, j;
+
+    printf("\nEnter Passenger ID to Delete: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < count; i++) {
+        if (p[i].id == id) {
+            for (j = i; j < count - 1; j++) {
+                p[j] = p[j + 1];
+            }
+
+            count--;
+            printf("\nPassenger Record Deleted!\n");
+            return;
+        }
     }
-    else if (root->data == key) {
-        printf("Value found\n");
-    }
-    else if (key < root->data) {
-        search(root->left, key);
-    }
-    else {
-        search(root->right, key);
-    }
+
+    printf("\nPassenger Not Found!\n");
 }
 
 int main() {
-    struct Node *root = NULL;
-    int choice, value;
+    int choice;
 
-    while (1) {
-        printf("\n\n--- Binary Search Tree ---\n");
-        printf("1. Insert\n");
-        printf("2. Inorder Traversal\n");
-        printf("3. Preorder Traversal\n");
-        printf("4. Postorder Traversal\n");
-        printf("5. Search\n");
-        printf("6. Exit\n");
+    do {
+        printf("\n===== RAILWAY PASSENGER MANAGEMENT =====");
+        printf("\n1. Add Passenger");
+        printf("\n2. Display Passengers");
+        printf("\n3. Search Passenger");
+        printf("\n4. Delete Passenger");
+        printf("\n5. Exit");
 
-        printf("Enter your choice: ");
+        printf("\nEnter Your Choice: ");
         scanf("%d", &choice);
 
         switch (choice) {
             case 1:
-                printf("Enter value: ");
-                scanf("%d", &value);
-                root = insert(root, value);
+                addPassenger();
                 break;
 
             case 2:
-                printf("Inorder: ");
-                inorder(root);
+                displayPassengers();
                 break;
 
             case 3:
-                printf("Preorder: ");
-                preorder(root);
+                searchPassenger();
                 break;
 
             case 4:
-                printf("Postorder: ");
-                postorder(root);
+                deletePassenger();
                 break;
 
             case 5:
-                printf("Enter value to search: ");
-                scanf("%d", &value);
-                search(root, value);
+                printf("\nThank You!");
                 break;
 
-            case 6:
-                return 0;
-
             default:
-                printf("Invalid choice\n");
+                printf("\nInvalid Choice!");
         }
-    }
+
+    } while (choice != 5);
+
+    return 0;
 }
